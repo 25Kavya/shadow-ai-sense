@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { AlertTriangle, TrendingDown, TrendingUp } from "lucide-react";
+import { DeptRiskRanking } from "@/components/console/DeptRiskRanking";
 import { ConsoleHeader } from "@/components/console/ConsoleHeader";
 import {
   ExposureByDeptChart,
@@ -122,6 +123,14 @@ function Console() {
             <ExposureByDeptChart />
           </Panel>
         </div>
+
+        <Panel
+          title="Department-wise Risk Ranking"
+          subtitle="Composite risk score per department: shadow tool count, unmanaged users and unbudgeted AI spend, weighted by data sensitivity."
+          insight="Marketing ranks critical at 87/100 and should be remediated first, followed by Sales. Legal is effectively clean — every AI request there already goes through an approved tool."
+        >
+          <DeptRiskRanking />
+        </Panel>
 
         <section className="panel overflow-hidden">
           <div className="flex flex-wrap items-center gap-3 border-b border-border/70 px-5 py-4">
