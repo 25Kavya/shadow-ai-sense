@@ -80,7 +80,7 @@ export function SpendUtilisationChart() {
     <ResponsiveContainer width="100%" height={300}>
       <BarChart data={spendByTool} margin={{ left: 4, right: 8, top: 8 }}>
         <CartesianGrid stroke="var(--color-border)" strokeDasharray="3 3" vertical={false} />
-        <XAxis dataKey="tool" {...axis} interval={0} tickFormatter={(v: string) => v.split(" ")[0]} />
+        <XAxis dataKey="tool" {...axis} interval={0} tickFormatter={(v: string) => v.split(" ")[0] ?? v} />
         <YAxis yAxisId="spend" {...axis} tickFormatter={(v: number) => inrCompact(v)} width={54} />
         <YAxis
           yAxisId="util"
