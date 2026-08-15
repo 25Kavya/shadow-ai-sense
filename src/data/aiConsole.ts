@@ -95,3 +95,61 @@ export const riskRegister = [
     risk: "High",
   },
 ] as const;
+
+/** Department-wise risk ranking — shadow tools + unmanaged users + unbudgeted spend */
+export const deptRiskRanking = [
+  {
+    dept: "Marketing",
+    score: 87,
+    band: "Critical",
+    shadowTools: 18,
+    shadowUsers: 96,
+    unbudgetedSpend: 940000,
+    topSignal: "Jasper AI via personal email logins",
+  },
+  {
+    dept: "Sales",
+    score: 74,
+    band: "High",
+    shadowTools: 14,
+    shadowUsers: 71,
+    unbudgetedSpend: 610000,
+    topSignal: "Card spend on 4 unvetted AI note-takers",
+  },
+  {
+    dept: "Engineering",
+    score: 61,
+    band: "High",
+    shadowTools: 11,
+    shadowUsers: 58,
+    unbudgetedSpend: 380000,
+    topSignal: "DeepSeek Chat traffic seen by CASB",
+  },
+  {
+    dept: "HR",
+    score: 48,
+    band: "Medium",
+    shadowTools: 7,
+    shadowUsers: 27,
+    unbudgetedSpend: 145000,
+    topSignal: "Otter.ai recording interviews",
+  },
+  {
+    dept: "Finance",
+    score: 33,
+    band: "Medium",
+    shadowTools: 4,
+    shadowUsers: 19,
+    unbudgetedSpend: 90000,
+    topSignal: "Spreadsheet copilots on personal plans",
+  },
+  {
+    dept: "Legal",
+    score: 18,
+    band: "Low",
+    shadowTools: 2,
+    shadowUsers: 6,
+    unbudgetedSpend: 0,
+    topSignal: "All AI use routed through approved tools",
+  },
+] as const;
