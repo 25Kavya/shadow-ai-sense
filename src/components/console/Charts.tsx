@@ -1,8 +1,7 @@
 import {
   Area,
-  AreaChart,
+  ComposedChart,
   Bar,
-  BarChart,
   CartesianGrid,
   Cell,
   Legend,
@@ -41,7 +40,7 @@ const tooltipStyle = {
 export function SpendVsBudgetChart() {
   return (
     <ResponsiveContainer width="100%" height={280}>
-      <AreaChart data={spendVsBudget} margin={{ left: 4, right: 8, top: 8 }}>
+      <ComposedChart data={spendVsBudget} margin={{ left: 4, right: 8, top: 8 }}>
         <defs>
           <linearGradient id="spendFill" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%" stopColor="var(--color-chart-1)" stopOpacity={0.45} />
@@ -70,7 +69,7 @@ export function SpendVsBudgetChart() {
           strokeDasharray="5 4"
           dot={false}
         />
-      </AreaChart>
+      </ComposedChart>
     </ResponsiveContainer>
   );
 }
@@ -78,7 +77,7 @@ export function SpendVsBudgetChart() {
 export function SpendUtilisationChart() {
   return (
     <ResponsiveContainer width="100%" height={300}>
-      <BarChart data={spendByTool} margin={{ left: 4, right: 8, top: 8 }}>
+      <ComposedChart data={spendByTool} margin={{ left: 4, right: 8, top: 8 }}>
         <CartesianGrid stroke="var(--color-border)" strokeDasharray="3 3" vertical={false} />
         <XAxis dataKey="tool" {...axis} interval={0} tickFormatter={(v: string) => v.split(" ")[0] ?? v} />
         <YAxis yAxisId="spend" {...axis} tickFormatter={(v: number) => inrCompact(v)} width={54} />
@@ -114,7 +113,7 @@ export function SpendUtilisationChart() {
           strokeWidth={2}
           dot={{ r: 3 }}
         />
-      </BarChart>
+      </ComposedChart>
     </ResponsiveContainer>
   );
 }
@@ -122,7 +121,7 @@ export function SpendUtilisationChart() {
 export function ExposureByDeptChart() {
   return (
     <ResponsiveContainer width="100%" height={300}>
-      <BarChart data={exposureByDept} layout="vertical" margin={{ left: 8, right: 12, top: 8 }}>
+      <ComposedChart data={exposureByDept} layout="vertical" margin={{ left: 8, right: 12, top: 8 }}>
         <CartesianGrid stroke="var(--color-border)" strokeDasharray="3 3" horizontal={false} />
         <XAxis type="number" {...axis} />
         <YAxis type="category" dataKey="dept" {...axis} width={92} />
@@ -142,7 +141,7 @@ export function ExposureByDeptChart() {
           fill="var(--color-chart-3)"
           radius={[0, 4, 4, 0]}
         />
-      </BarChart>
+      </ComposedChart>
     </ResponsiveContainer>
   );
 }
